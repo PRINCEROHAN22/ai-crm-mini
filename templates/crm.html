@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI CRM Mini</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background: #f0f4f8; }
+        h1 { color: #333; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 12px; text-align: left; }
+        th { background-color: #eee; }
+        form { margin-top: 30px; }
+        .generate-box { margin-top: 40px; padding: 20px; background: #fff; border: 1px solid #ddd; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <h1>AI CRM Mini</h1>
+
+    <form action="/" method="post" enctype="multipart/form-data">
+        <label>Upload New Leads (CSV):</label><br>
+        <input type="file" name="file" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th><th>Name</th><th>Email</th><th>Company</th><th>Status</th><th>Update</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lead in leads %}
+            <tr>
+                <td>{{ loop.index0 }}</td>
+                <td>{{ lead['Name'] }}</td>
+                <td>{{ lead['Email'] }}</td>
+                <td>{{ lead['Company'] }}</td>
+                <td>{{ lead['Status'] }}</td>
+                <td>
+                    <form method="POST" action="/update">
+                        <input type="hidden" name="index" value="{{ loop.index0 }}">
+                        <select name="status">
+                            <option value="Interested">Interested</option>
+                            <option value="Followed Up">Followed Up</option>
+                            <option value="Not Interested">Not Interested</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                        <button type="submit">Save</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="generate-box">
+        <h3>Generate Outreach Message</h3>
+        <form method="POST" action="/generate">
+            <label>Name:</label><br>
+            <input type="text" name="name" required><br>
+            <label>Company:</label><br>
+            <input type="text" name="company" required><br><br>
+            <button type="submit">Generate Message</button>
+        </form>
+    </div>
+</body>
+</html>
